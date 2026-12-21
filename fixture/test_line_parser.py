@@ -30,3 +30,7 @@ class Contract(unittest.TestCase):
             lines([b'a\n',b'b\r']),
             ['a', 'b\r'],
         )
+
+    def test_incomplete_utf8_at_end_of_stream(self):
+        with self.assertRaises(UnicodeDecodeError):
+            lines([b'a\n\xe2', b'\x82'])
