@@ -5,7 +5,7 @@ def page(records, tenant, size, after=None):
     for owner, stamp, event in records:
         if owner != tenant:
             continue
-        if after is not None and stamp >= after[0]:
+        if after is not None and (stamp, event) >= after:
             continue
         matches.append((stamp, event))
 
