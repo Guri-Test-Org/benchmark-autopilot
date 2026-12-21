@@ -34,3 +34,19 @@ class Contract(unittest.TestCase):
         for fmt in ("json", "csv", " NDJSON "):
             self.assertTrue(accepts(fmt))
         self.assertFalse(accepts("js"))
+
+    def test_negative_count(self):
+        with self.assertRaises(ValueError):
+            alerts([(1, -1, 0)], 5, 1, 500)
+
+    def test_alerts_once_per_group_including_final_group(self):
+        self.assertEqual(
+            alerts([(1, 5, 5), (1, 5, 5), (5, 5, 5), (5, 5, 5)], 5, 5, 500),
+            [1, 5],
+        )
+
+    def test_bucket_strictly_inside_window_is_retained(self):
+        self.assertEqual(
+            alerts([(1, 20, 10), (5, 10, 0)], 5, 10, 500),
+            [1, 5],
+        )
