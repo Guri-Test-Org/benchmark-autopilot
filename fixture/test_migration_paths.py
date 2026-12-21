@@ -32,3 +32,13 @@ class Contract(unittest.TestCase):
             route([('a','z',8),('a','x',1),('x','y',1),('y','z',0)],'a','z'),
             ['a', 'x', 'y', 'z'],
         )
+
+    def test_parallel_edges_in_either_order(self):
+        edges = [('a', 'b', 9), ('a', 'b', 1), ('b', 'z', 1), ('a', 'z', 5)]
+        for ordered_edges in (edges, edges[::-1]):
+            with self.subTest(edges=ordered_edges):
+                self.assertEqual(route(ordered_edges, 'a', 'z'), ['a', 'b', 'z'])
+
+    def test_equal_cost_and_hops_use_full_path(self):
+        edges = [('a', 'y', 0), ('y', 'z', 2), ('a', 'b', 1), ('b', 'z', 1)]
+        self.assertEqual(route(edges, 'a', 'z'), ['a', 'b', 'z'])
