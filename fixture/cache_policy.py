@@ -1,4 +1,8 @@
 def remaining(header, age):
+    """Return whole seconds of freshness; raise TypeError for non-integer age."""
+    if not isinstance(age, int):
+        raise TypeError('age must be an integer number of seconds')
+
     lifetimes = {}
     for item in header.split(','):
         key, _, value = item.strip().partition('=')
