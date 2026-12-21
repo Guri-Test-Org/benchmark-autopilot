@@ -26,3 +26,9 @@ class Contract(unittest.TestCase):
     def test_unseen(self):
         with self.assertRaises(ValueError):
             balances({'a':10},[('a',2,-4)])
+
+    def test_full_balance_refund_can_be_retried(self):
+        self.assertEqual(
+            balances({'a': 10}, [('a', 1, 10), ('a', 1, 10)]),
+            {'a': 0},
+        )
