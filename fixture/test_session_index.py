@@ -30,3 +30,9 @@ class Contract(unittest.TestCase):
             sessions([('a',4),('a',8),('a',4),('a',0)],4),
             {'a': [(0, 8, 3)]},
         )
+
+    def test_same_timestamp_for_different_users(self):
+        self.assertEqual(
+            sessions([('a', 8), ('b', 8)], 1),
+            {'a': [(8, 8, 1)], 'b': [(8, 8, 1)]},
+        )
