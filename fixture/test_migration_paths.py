@@ -33,6 +33,14 @@ class Contract(unittest.TestCase):
             ['a', 'x', 'y', 'z'],
         )
 
+    def test_cheaper_parallel_edge(self):
+        edges = [('a', 'b', 9), ('a', 'b', 1), ('a', 'z', 4), ('b', 'z', 1)]
+        self.assertEqual(route(edges, 'a', 'z'), ['a', 'b', 'z'])
+
+    def test_equal_cost_and_hops_use_lexicographic_path(self):
+        edges = [('a', 'y', 0), ('y', 'z', 2), ('a', 'b', 2), ('b', 'z', 0)]
+        self.assertEqual(route(edges, 'a', 'z'), ['a', 'b', 'z'])
+
     def test_event_formats(self):
         from migration_paths_formats import accepts
         for fmt in ("json", "csv", " NDJSON "):
