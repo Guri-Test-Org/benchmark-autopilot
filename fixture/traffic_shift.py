@@ -2,16 +2,21 @@ from collections import deque
 
 
 def alerts(rows, window, minimum, threshold):
+    buckets = {}
+    for at, count, failed in rows:
+        if count < 0 or failed < 0 or failed > count:
+            raise ValueError("invalid bucket")
+        total, bad = buckets.get(at, (0, 0))
+        buckets[at] = (total + count, bad + failed)
+
     history = deque()
     volume = errors = 0
     result = []
-    for at, count, failed in rows:
-        if failed > count:
-            raise ValueError("invalid bucket")
+    for at, (count, failed) in buckets.items():
         history.append((at, count, failed))
         volume += count
         errors += failed
-        while history and history[0][0] < at - window:
+        while history and history[0][0] <= at - window:
             _, old, bad = history.popleft()
             volume -= old
             errors -= bad
