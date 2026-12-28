@@ -3,6 +3,9 @@ from pool_capacity import earliest
 
 
 class Contract(unittest.TestCase):
+    def test_booking_at_reservation_end_does_not_overlap(self):
+        self.assertEqual(earliest(0, 10, 4, 3, 2, [(-2, 0, 2), (4, 7, 2)]), 0)
+
     def test_standard(self):
         self.assertEqual(
             earliest(0,20,4,3,2,[(-2,5,2)]),
