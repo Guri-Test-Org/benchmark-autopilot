@@ -30,3 +30,21 @@ class Contract(unittest.TestCase):
             reconcile([('z','x',1,3,0),('z','x',1,2,99),('q','x',1,3,4)]),
             {'z': 0, 'q': 4},
         )
+
+    def test_tenant_isolation(self):
+        self.assertEqual(
+            reconcile([
+                ('north', 'a', 'm', 2, 1, 5),
+                ('south', 'a', 'm', 2, 1, 7),
+                ('north', 'a', 'm', 2, 2, 0),
+            ]),
+            {('north', 'a'): 0, ('south', 'a'): 7},
+        )
+
+    def test_mixed_row_formats(self):
+        for rows in (
+            [('a', 'm', 2, 1, 5), ('south', 'a', 'm', 2, 1, 7)],
+            [('south', 'a', 'm', 2, 1, 7), ('a', 'm', 2, 1, 5)],
+        ):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                reconcile(rows)
