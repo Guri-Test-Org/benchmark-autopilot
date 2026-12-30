@@ -1,5 +1,10 @@
 def split(amount, weights):
-    if amount < 0 or not weights or min(weights.values()) <= 0:
+    if (
+        not isinstance(amount, int)
+        or amount < 0
+        or not weights
+        or not all(isinstance(w, int) and w > 0 for w in weights.values())
+    ):
         raise ValueError('invalid settlement')
     total = sum(weights.values())
     shares = {k: divmod(amount * w, total) for k, w in weights.items()}
