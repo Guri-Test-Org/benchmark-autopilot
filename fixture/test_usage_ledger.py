@@ -30,3 +30,17 @@ class Contract(unittest.TestCase):
             reconcile([('z','x',1,3,0),('z','x',1,2,99),('q','x',1,3,4)]),
             {'z': 0, 'q': 4},
         )
+
+    def test_tenants_can_share_an_account_and_reading_identity(self):
+        self.assertEqual(
+            reconcile([
+                ('north', 'a', 'm', 1, 1, 4),
+                ('south', 'a', 'm', 1, 1, 7),
+                ('north', 'a', 'm', 1, 2, 0),
+            ]),
+            {('north', 'a'): 0, ('south', 'a'): 7},
+        )
+
+    def test_cannot_mix_rows_with_and_without_a_tenant(self):
+        with self.assertRaisesRegex(ValueError, 'cannot mix'):
+            reconcile([('a', 'm', 1, 1, 4), ('north', 'a', 'm', 1, 2, 0)])
