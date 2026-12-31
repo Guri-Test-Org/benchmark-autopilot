@@ -1,0 +1,20 @@
+def remaining(header, age):
+    """Return whole seconds of freshness; raise TypeError for non-integer age."""
+    if not isinstance(age, int):
+        raise TypeError('age must be an integer number of seconds')
+
+    lifetimes = {}
+    for item in header.split(','):
+        key, _, value = item.strip().partition('=')
+        key = key.lower()
+        if key in ('private', 'no-store', 'no-cache'):
+            return 0
+        if key in ('max-age', 's-maxage'):
+            if not (value.isascii() and value.isdigit()):
+                return 0
+            try:
+                lifetimes[key] = int(value)
+            except ValueError:
+                return 0
+    ttl = lifetimes.get('s-maxage', lifetimes.get('max-age', 0))
+    return max(0, ttl - max(0, age))
