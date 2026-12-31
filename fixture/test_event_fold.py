@@ -29,8 +29,16 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):
             project([('a',2,5),('a',3,7),('a',2,6)])
 
+    def test_conflicting_tombstone_retry(self):
+        with self.assertRaises(ValueError):
+            project([('a',2,None),('a',3,7),('a',2,6)])
+
+    def test_newer_update_reinserts_deleted_key(self):
+        result = project([('a',1,4),('b',1,5),('a',2,None),('a',3,6)])
+        self.assertEqual(list(result.items()), [('b', 5), ('a', 6)])
+
     def test_event_formats(self):
         from event_fold_formats import accepts
-        for fmt in ("json", "csv", " NDJSON "):
+        for fmt in ("json", "csv", " NDJSON ", " PARQUET "):
             self.assertTrue(accepts(fmt))
         self.assertFalse(accepts("js"))
