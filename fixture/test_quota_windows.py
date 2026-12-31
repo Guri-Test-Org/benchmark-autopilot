@@ -31,6 +31,6 @@ class Contract(unittest.TestCase):
 
     def test_event_formats(self):
         from quota_windows_formats import accepts
-        for fmt in ("json", "csv", " NDJSON "):
+        for fmt in ("json", "csv", " NDJSON ", " Parquet "):
             self.assertTrue(accepts(fmt))
         self.assertFalse(accepts("js"))
