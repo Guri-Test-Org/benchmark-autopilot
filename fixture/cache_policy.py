@@ -1,4 +1,5 @@
 def remaining(header, age):
+    """Return remaining freshness rounded down to whole seconds."""
     lifetimes = {}
     for item in header.split(','):
         key, _, value = item.strip().partition('=')
@@ -13,4 +14,4 @@ def remaining(header, age):
             except ValueError:
                 return 0
     ttl = lifetimes.get('s-maxage', lifetimes.get('max-age', 0))
-    return max(0, ttl - max(0, age))
+    return int(max(0, ttl - max(0, age)))

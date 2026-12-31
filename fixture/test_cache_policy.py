@@ -15,6 +15,9 @@ class Contract(unittest.TestCase):
             0,
         )
 
+    def test_fractional_age(self):
+        self.assertEqual(remaining('max-age=100', 40.5), 59)
+
     def test_regression(self):
         self.assertEqual(
             remaining('s-maxage=5, max-age=90', 4),
