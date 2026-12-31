@@ -1,3 +1,6 @@
+from math import ceil
+
+
 def remaining(header, age):
     max_age = 0
     shared_max_age = None
@@ -18,4 +21,8 @@ def remaining(header, age):
             else:
                 max_age = ttl
     ttl = shared_max_age if shared_max_age is not None else max_age
-    return max(0, ttl - max(0, age))
+    age = max(0, age)
+    if age >= ttl:
+        return 0
+    # Round age up so only full seconds of freshness count.
+    return ttl - ceil(age)

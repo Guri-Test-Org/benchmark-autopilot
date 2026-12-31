@@ -15,6 +15,13 @@ class Contract(unittest.TestCase):
             0,
         )
 
+    def test_fractional_age_leaves_only_full_seconds(self):
+        for age, expected in ((0.5, 4), (4.5, 0), (5.5, 0), (-0.5, 5)):
+            with self.subTest(age=age):
+                result = remaining('max-age=5', age)
+                self.assertIs(type(result), int)
+                self.assertEqual(result, expected)
+
     def test_regression(self):
         self.assertEqual(
             remaining('s-maxage=5, max-age=90', 4),
