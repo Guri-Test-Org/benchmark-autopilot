@@ -1,6 +1,8 @@
 def page(records, tenant, size, after=None):
     if size <= 0:
         raise ValueError("invalid page size")
+    if after is not None:
+        after = (after[0], after[1])
     matches = []
     for owner, stamp, event in records:
         if owner != tenant:

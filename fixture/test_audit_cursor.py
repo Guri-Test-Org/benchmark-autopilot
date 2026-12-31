@@ -25,6 +25,12 @@ class Contract(unittest.TestCase):
             ([2], None),
         )
 
+    def test_list_cursor(self):
+        self.assertEqual(
+            page([('a',5,6),('a',5,4),('a',4,8)],'a',1,[5,6]),
+            ([4], (5, 4)),
+        )
+
     def test_unseen(self):
         self.assertEqual(
             page([('t',9,1),('t',8,9),('t',9,7),('t',9,5)],'t',2,(9,6)),

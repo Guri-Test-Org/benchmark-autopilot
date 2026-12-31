@@ -32,3 +32,14 @@ class Contract(unittest.TestCase):
             remaining('public, S-MaxAge=80, max-age=3', 7),
             73,
         )
+
+    def test_malformed_lifetimes_fail_closed(self):
+        for value in ('', '+10', '1_0', '١٠'):
+            with self.subTest(value=value):
+                self.assertEqual(remaining(f's-maxage=5, max-age={value}', 0), 0)
+
+    def test_negative_age_does_not_extend_lifetime(self):
+        self.assertEqual(remaining('max-age=100', -5), 100)
+
+    def test_fractional_remaining_lifetime_rounds_down(self):
+        self.assertEqual(remaining('max-age=100', 0.5), 99)
