@@ -38,3 +38,20 @@ class Contract(unittest.TestCase):
         for fmt in ("json", "csv", " NDJSON "):
             self.assertTrue(accepts(fmt))
         self.assertFalse(accepts("js"))
+
+    def test_zero_shared_lifetime_takes_precedence(self):
+        self.assertEqual(remaining('s-maxage=0, max-age=90', 0), 0)
+
+    def test_malformed_lifetime_bars_reuse(self):
+        for value in ('', '+100', '1_00', '١٠٠'):
+            with self.subTest(value=value):
+                self.assertEqual(remaining(f's-maxage=90, max-age={value}', 0), 0)
+
+    def test_negative_age_does_not_add_freshness(self):
+        self.assertEqual(remaining('max-age=100', -5), 100)
+        self.assertEqual(remaining('', -5), 0)
+
+    def test_fractional_age_rounds_remaining_lifetime_down(self):
+        result = remaining('max-age=100', 0.5)
+        self.assertEqual(result, 99)
+        self.assertIsInstance(result, int)
