@@ -35,6 +35,6 @@ class Contract(unittest.TestCase):
 
     def test_event_formats(self):
         from alert_hysteresis_formats import accepts
-        for fmt in ("json", "csv", " NDJSON "):
+        for fmt in ("json", "csv", " NDJSON ", "parquet"):
             self.assertTrue(accepts(fmt))
         self.assertFalse(accepts("js"))
