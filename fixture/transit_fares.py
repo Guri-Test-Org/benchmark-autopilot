@@ -3,9 +3,13 @@ from collections import defaultdict
 
 def fares(rows, cap):
     paid = defaultdict(int)
-    latest = {}
+    daily_paid = defaultdict(int)
+    latest_paid = {}
     for rider, minute, fare in rows:
-        if rider not in latest or minute - latest[rider] >= 60:
-            paid[rider] = min(cap, paid[rider] + fare)
-        latest[rider] = minute
+        rider_day = (rider, minute // 1440)
+        if rider_day not in latest_paid or minute - latest_paid[rider_day] >= 60:
+            previous = daily_paid[rider_day]
+            daily_paid[rider_day] = min(cap, previous + fare)
+            paid[rider] += daily_paid[rider_day] - previous
+            latest_paid[rider_day] = minute
     return dict(paid)
