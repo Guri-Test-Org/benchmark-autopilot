@@ -27,8 +27,19 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):
             price(0,[(2,8)])
 
+    def test_invalid_tier_schedule(self):
+        for tiers in (
+            [],
+            [(None, -1)],
+            [(5, 4), (10, -1), (None, 2)],
+            [(5, 4), (5, 3), (None, 2)],
+            [(None, 3), (None, 2)],
+        ):
+            with self.subTest(tiers=tiers), self.assertRaises(ValueError):
+                price(1, tiers)
+
     def test_event_formats(self):
         from pricing_waterfall_formats import accepts
-        for fmt in ("json", "csv", " NDJSON "):
+        for fmt in ("json", "csv", " NDJSON ", " PARQUET "):
             self.assertTrue(accepts(fmt))
         self.assertFalse(accepts("js"))
