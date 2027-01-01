@@ -6,7 +6,7 @@ def clamp(value, lower, upper):
     """Clamp to inclusive bounds; reversed bounds are invalid."""
     if lower > upper:
         raise ValueError("lower must not exceed upper")
-    return max(lower, min(value, upper))
+    return max(lower, value)
 
 
 def average(values):
